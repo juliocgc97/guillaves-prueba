@@ -1,25 +1,27 @@
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fuentes/barlow-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fuentes/barlow-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fuentes/barlow-condensed-latin-700-normal.woff2) format('woff2')}
-:root{--acero:#e6e9ea;--blanco:#fff;--grafito:#1f2a33;--gris:#5b6770;--ambar:#f5a300;--barra:74px;--cabecera:56px}
+:root{--ambar:#f2a900;--grafito:#141a20;--blanco:#fff;--barra:74px;--cabecera:56px;
+  --fondo:var(--ambar);--tinta:var(--grafito);--tinta2:#35301c;--accion:var(--grafito);--sobre-accion:#fff}
+:root.banco{--fondo:#15232b;--tinta:#f2f5f6;--tinta2:#b4c4cc;--accion:var(--ambar);--sobre-accion:var(--grafito)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--acero);color:var(--grafito);font:400 1.0625rem/1.55 'Barlow',system-ui,sans-serif;padding-bottom:var(--barra)}
+body{background:var(--fondo);color:var(--tinta);transition:background-color .45s,color .45s;font:400 1.0625rem/1.55 'Barlow',system-ui,sans-serif;padding-bottom:var(--barra)}
 a{color:inherit}
 h1,h2{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;text-wrap:balance;letter-spacing:-.005em}
-h1{font-size:clamp(2.7rem,12vw,5.6rem);line-height:.92}
+h1{font-size:clamp(3.2rem,15.5vw,7rem);line-height:.88}
 h2{font-size:clamp(2rem,8vw,3.4rem);line-height:.98}
 p{text-wrap:pretty;max-width:36ch}
-:focus-visible{outline:3px solid var(--grafito);outline-offset:3px}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 
 .cabecera{position:fixed;inset:0 0 auto;z-index:20;height:var(--cabecera);display:flex;align-items:center;justify-content:space-between;
-  padding:0 max(20px,env(safe-area-inset-left));background:var(--acero)}
+  padding:0 max(20px,env(safe-area-inset-left));background:var(--fondo);transition:background-color .45s}
 .marca{font:700 1.5rem/1 'Barlow Condensed',sans-serif;text-decoration:none;letter-spacing:.02em}
 .cabecera .tel{text-decoration:none;font-weight:600;padding:10px 0}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--grafito);
-  border-radius:8px;font:600 1rem/1 'Barlow',sans-serif;text-decoration:none;background:none;color:var(--grafito);cursor:pointer;touch-action:manipulation}
-.btn.ambar{background:var(--ambar);border-color:var(--ambar)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--tinta);
+  border-radius:8px;font:600 1rem/1 'Barlow',sans-serif;text-decoration:none;background:none;color:var(--tinta);cursor:pointer;touch-action:manipulation}
+.btn.ambar{background:var(--accion);border-color:var(--accion);color:var(--sobre-accion)}
 .btn:hover{filter:brightness(1.06)}
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
@@ -30,7 +32,7 @@ p{text-wrap:pretty;max-width:36ch}
 .con3d .botones.solo3d{display:flex}
 .con3d span.solo3d{display:inline}
 .paso{padding:40px 20px;max-width:720px;margin:0 auto}
-.paso h1+p,.paso h2+p{margin-top:12px;color:var(--gris);font-size:1.15rem}
+.paso h1+p,.paso h2+p{margin-top:12px;color:var(--tinta2);font-size:1.15rem}
 .fija{max-width:720px;margin:0 auto}
 .fija img{display:block;width:100%;height:auto}
 
@@ -39,20 +41,29 @@ p{text-wrap:pretty;max-width:36ch}
 .con3d .historia{height:calc(100svh + 8 * 85svh);padding-top:0}
 .con3d .escena{display:grid;position:sticky;top:0;height:100svh;overflow:hidden;
   grid-template-rows:minmax(0,1fr) auto;padding:var(--cabecera) 0 var(--barra)}
+.con3d .escena{isolation:isolate}
+/* cuadrícula de alfombrilla de taller y foco de luz detrás del mando */
+.con3d .escena::before,.con3d .escena::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;pointer-events:none}
+.con3d .escena::before{background:linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/32px 32px}
+.con3d .escena::after{background:radial-gradient(70% 38% at 50% 34%,#5d8193 0%,#5d819300 100%)}
+.con3d.banco .escena::before,.con3d.banco .escena::after{opacity:1}
+.con3d:not(.banco) .escena::after{opacity:1;background:radial-gradient(70% 40% at 50% 34%,#ffd766 0%,#ffd76600 100%)}
 .con3d canvas{width:100%;height:100%;min-height:0;display:block;touch-action:pan-y}
-.con3d .textos{display:grid;padding:4px 20px 14px;min-height:34svh;align-content:start}
-.con3d .paso{grid-area:1/1;padding:0;margin:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.con3d .textos{display:grid;padding:4px 20px 18px}
+.con3d .paso{grid-area:1/1;align-self:end;padding:0;margin:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .con3d .paso.activo{opacity:1;visibility:visible}
 .con3d .paso h1+p,.con3d .paso h2+p{font-size:1.06rem;margin-top:8px}
 .con3d .botones{margin-top:14px}
-.progreso{position:absolute;right:8px;top:calc(var(--cabecera) + 16px);width:4px;height:30%;background:#1f2a3322;border-radius:4px}
-.progreso i{display:block;width:100%;height:100%;background:var(--grafito);border-radius:4px;transform-origin:top;transform:scaleY(0)}
+.progreso{position:absolute;right:8px;top:calc(var(--cabecera) + 16px);width:4px;height:30%;background:#8886;border-radius:4px}
+.progreso i{display:block;width:100%;height:100%;background:var(--tinta);border-radius:4px;transform-origin:top;transform:scaleY(0)}
 
 .barra{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1.6fr 1fr;gap:10px;
-  padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--blanco);box-shadow:0 -1px 0 #1f2a3322}
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--grafito);color:#fff}
+.barra .btn{border-color:#fff;color:#fff}
+.barra .btn.ambar{background:var(--ambar);border-color:var(--ambar);color:var(--grafito)}
 
 /* El parpadeo ámbar, como un coche al cerrarse */
-.destello{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px var(--ambar);background:#f5a30022}
+.destello{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #fff6d8;background:#fff6d855}
 .destello.on{animation:parpadeo .72s steps(1,end)}
 @keyframes parpadeo{0%,50%{opacity:1}25%,75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.destello.on{animation:none}}

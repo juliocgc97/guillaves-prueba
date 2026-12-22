@@ -51,6 +51,10 @@
     if (n !== activo) {
       pasos[activo]?.classList.remove('activo');
       pasos[(activo = n)].classList.add('activo');
+      // Portada y final: ámbar. Por dentro (pasos 2 a 7): banco de taller oscuro.
+      const banco = n >= 2 && n <= pasos.length - 2;
+      raiz.classList.toggle('banco', banco);
+      document.querySelector('meta[name="theme-color"]').content = banco ? '#15232b' : '#f2a900';
     }
   }
   addEventListener('scroll', alDesplazar, { passive: true });
