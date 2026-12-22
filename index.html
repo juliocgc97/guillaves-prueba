@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GUILLAVES · Copia de mandos y llaves de coche en Móstoles</title>
+<meta name="description" content="Copiamos, programamos y reparamos mandos de coche y de garaje, y hacemos llaves. Calle Huesca 19, Móstoles.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e6e9ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f2a33'/><circle cx='12' cy='16' r='6' fill='none' stroke='%23f5a300' stroke-width='3'/><path d='M18 16h10m-4 0v5' stroke='%23f5a300' stroke-width='3' fill='none'/></svg>">
+<link rel="preload" href="fuentes/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <a class="marca" href="#" translate="no">GUILLAVES</a>
+  <a class="tel" href="tel:+34640207071">640&nbsp;20&nbsp;70&nbsp;71</a>
+</header>
+
+<main>
+<div class="historia" id="historia">
+  <div class="escena">
+    <canvas id="mando" role="img" aria-label="Mando de coche en 3D que se duplica y se desmonta por piezas"></canvas>
+    <div class="progreso" aria-hidden="true"><i></i></div>
+    <div class="textos" id="textos"></div>
+  </div>
+
+  <div class="fija"><img src="img/mando-despiece.webp" width="382" height="414" alt="Mando de coche desmontado: carcasa, placa, pila, chip y llave"></div>
+
+  <div class="pasos" id="pasos">
+    <section class="paso">
+      <h1>De una llave, dos</h1>
+      <p>Copiamos la llave y el mando de tu coche en Móstoles. Trae la tuya a la calle Huesca 19.</p>
+      <div class="botones">
+        <a class="btn ambar" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20una%20copia%20de%20mi%20mando%20de%20coche.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="una copia de mi mando de coche">Enviar foto por WhatsApp</a>
+      </div>
+    </section>
+    <section class="paso">
+      <h2>Haz la copia mientras tienes una</h2>
+      <p>Con la original en la mano es cuando más fácil es.<span class="solo3d"> Prueba a pulsar el botón de cerrar.</span></p>
+      <div class="botones solo3d">
+        <button class="btn" type="button" data-accion="cerrar">Cerrar el coche</button>
+        <button class="btn" type="button" data-accion="llave">Plegar la llave</button>
+      </div>
+    </section>
+    <section class="paso">
+      <h2>Mira lo que lleva dentro</h2>
+      <p>Carcasa, placa, pila y llave. Si falla una parte, muchas veces no hace falta un mando nuevo entero.</p>
+    </section>
+    <section class="paso">
+      <h2>Carcasa rota o gastada</h2>
+      <p>Cambiamos la carcasa y los botones. Tu mando vuelve a parecer nuevo.</p>
+      <div class="botones"><a class="btn" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20cambiar%20la%20carcasa%20de%20mi%20mando.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="cambiar la carcasa de mi mando">Preguntar por la carcasa</a></div>
+    </section>
+    <section class="paso">
+      <h2>El mando casi no responde</h2>
+      <p>Puede ser solo la pila. La cambiamos en mandos de coche de todo tipo.</p>
+      <div class="botones"><a class="btn" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20cambiar%20la%20pila%20de%20mi%20mando.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="cambiar la pila de mi mando">Preguntar por la pila</a></div>
+    </section>
+    <section class="paso">
+      <h2>Programar y reparar</h2>
+      <p>Programamos el mando nuevo para tu coche y reparamos el que falla.</p>
+      <div class="botones"><a class="btn" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20programar%20o%20reparar%20mi%20mando.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="programar o reparar mi mando">Preguntar por la programación</a></div>
+    </section>
+    <section class="paso">
+      <h2>Llaves de moto con chip</h2>
+      <p>Copiamos llaves de moto, con chip y sin chip.</p>
+      <div class="botones"><a class="btn" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20copiar%20la%20llave%20de%20mi%20moto.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="copiar la llave de mi moto">Preguntar por mi moto</a></div>
+    </section>
+    <section class="paso">
+      <h2>Solo la llave, sin mando</h2>
+      <p>Si no necesitas botones, te hacemos la llave manual de tu coche.</p>
+      <div class="botones"><a class="btn" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20una%20llave%20de%20coche%20sin%20mando.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="una llave de coche sin mando">Preguntar por la llave</a></div>
+    </section>
+    <section class="paso">
+      <h2>¿Y la tuya? Mándanos una foto</h2>
+      <p>Dinos marca, modelo y año. Te decimos si podemos copiarla antes de que vengas.</p>
+      <div class="botones">
+        <a class="btn ambar" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20una%20copia%20de%20mi%20mando%20de%20coche.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="una copia de mi mando de coche">Enviar foto por WhatsApp</a>
+        <a class="btn" href="tel:+34640207071">Llamar</a>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<nav class="barra" aria-label="Contacto">
+  <a class="btn ambar" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20una%20copia%20de%20mi%20mando%20de%20coche.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="una copia de mi mando de coche">WhatsApp</a>
+  <a class="btn" href="tel:+34640207071">Llamar</a>
+</nav>
+<div class="destello" aria-hidden="true"></div>
+
+<script src="vendor/mando3d.min.js" defer></script>
+<script src="pagina.js" defer></script>
+</body>
+</html>

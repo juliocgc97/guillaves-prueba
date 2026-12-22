@@ -1,0 +1,69 @@
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fuentes/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fuentes/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fuentes/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+:root{--acero:#e6e9ea;--blanco:#fff;--grafito:#1f2a33;--gris:#5b6770;--ambar:#f5a300;--barra:74px;--cabecera:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--acero);color:var(--grafito);font:400 1.0625rem/1.55 'Barlow',system-ui,sans-serif;padding-bottom:var(--barra)}
+a{color:inherit}
+h1,h2{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(2.7rem,12vw,5.6rem);line-height:.92}
+h2{font-size:clamp(2rem,8vw,3.4rem);line-height:.98}
+p{text-wrap:pretty;max-width:36ch}
+:focus-visible{outline:3px solid var(--grafito);outline-offset:3px}
+
+.cabecera{position:fixed;inset:0 0 auto;z-index:20;height:var(--cabecera);display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(20px,env(safe-area-inset-left));background:var(--acero)}
+.marca{font:700 1.5rem/1 'Barlow Condensed',sans-serif;text-decoration:none;letter-spacing:.02em}
+.cabecera .tel{text-decoration:none;font-weight:600;padding:10px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--grafito);
+  border-radius:8px;font:600 1rem/1 'Barlow',sans-serif;text-decoration:none;background:none;color:var(--grafito);cursor:pointer;touch-action:manipulation}
+.btn.ambar{background:var(--ambar);border-color:var(--ambar)}
+.btn:hover{filter:brightness(1.06)}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* Sin 3D (sin JavaScript, sin WebGL o con movimiento reducido): textos uno tras otro */
+.historia{padding-top:var(--cabecera)}
+.escena{display:none}
+.solo3d{display:none}
+.con3d .botones.solo3d{display:flex}
+.con3d span.solo3d{display:inline}
+.paso{padding:40px 20px;max-width:720px;margin:0 auto}
+.paso h1+p,.paso h2+p{margin-top:12px;color:var(--gris);font-size:1.15rem}
+.fija{max-width:720px;margin:0 auto}
+.fija img{display:block;width:100%;height:auto}
+
+/* Con 3D: el mando se queda quieto y el texto cambia al bajar. El texto nunca lo tapa. */
+.con3d .fija{display:none}
+.con3d .historia{height:calc(100svh + 8 * 85svh);padding-top:0}
+.con3d .escena{display:grid;position:sticky;top:0;height:100svh;overflow:hidden;
+  grid-template-rows:minmax(0,1fr) auto;padding:var(--cabecera) 0 var(--barra)}
+.con3d canvas{width:100%;height:100%;min-height:0;display:block;touch-action:pan-y}
+.con3d .textos{display:grid;padding:4px 20px 14px;min-height:34svh;align-content:start}
+.con3d .paso{grid-area:1/1;padding:0;margin:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.con3d .paso.activo{opacity:1;visibility:visible}
+.con3d .paso h1+p,.con3d .paso h2+p{font-size:1.06rem;margin-top:8px}
+.con3d .botones{margin-top:14px}
+.progreso{position:absolute;right:8px;top:calc(var(--cabecera) + 16px);width:4px;height:30%;background:#1f2a3322;border-radius:4px}
+.progreso i{display:block;width:100%;height:100%;background:var(--grafito);border-radius:4px;transform-origin:top;transform:scaleY(0)}
+
+.barra{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1.6fr 1fr;gap:10px;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--blanco);box-shadow:0 -1px 0 #1f2a3322}
+
+/* El parpadeo ámbar, como un coche al cerrarse */
+.destello{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px var(--ambar);background:#f5a30022}
+.destello.on{animation:parpadeo .72s steps(1,end)}
+@keyframes parpadeo{0%,50%{opacity:1}25%,75%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.destello.on{animation:none}}
+
+/* Escritorio (va al final para que mande sobre lo anterior) */
+@media (min-width:900px){
+  body{padding-bottom:0}
+  :root{--barra:0px;--cabecera:72px}
+  .con3d .escena{grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:0}
+  .con3d canvas{grid-column:2;grid-row:1}
+  .con3d .textos{grid-column:1;grid-row:1;align-content:center;padding:0 0 0 clamp(32px,6vw,96px)}
+  .con3d .paso{align-self:center}
+  .barra{display:none}
+}
