@@ -34,7 +34,7 @@ p{text-wrap:pretty;max-width:36ch}
 .paso{padding:40px 20px;max-width:720px;margin:0 auto}
 .paso h1+p,.paso h2+p{margin-top:12px;color:var(--tinta2);font-size:1.15rem}
 .fija{max-width:720px;margin:0 auto}
-.fija img{display:block;width:100%;height:auto}
+.fija img{display:block;width:auto;height:auto;max-width:calc(100% - 40px);max-height:42svh;margin:12px auto 0}
 
 /* Con 3D: el mando se queda quieto y el texto cambia al bajar. El texto nunca lo tapa. */
 .con3d .fija{display:none}
