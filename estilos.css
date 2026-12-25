@@ -1,16 +1,16 @@
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fuentes/barlow-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fuentes/barlow-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fuentes/barlow-condensed-latin-700-normal.woff2) format('woff2')}
-:root{--ambar:#f2a900;--grafito:#141a20;--blanco:#fff;--lado:max(20px,(100vw - 1200px)/2,env(safe-area-inset-left));--barra:74px;--cabecera:56px;
-  --fondo:var(--ambar);--tinta:var(--grafito);--tinta2:#35301c;--accion:var(--grafito);--sobre-accion:#fff}
-:root.banco{--fondo:#15232b;--tinta:#f2f5f6;--tinta2:#b4c4cc;--accion:var(--ambar);--sobre-accion:var(--grafito)}
+:root{--ambar:#f5a800;--grafito:#141a20;--blanco:#fff;--lado:max(20px,(100vw - 1360px)/2,env(safe-area-inset-left));--barra:74px;--cabecera:56px;
+  --taller:#1b1f22;--acero:#c5cbce;
+  --fondo:var(--taller);--tinta:#f4f5f4;--tinta2:var(--acero);--accion:var(--ambar);--sobre-accion:var(--grafito)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:var(--cabecera)}
 body{background:var(--fondo);color:var(--tinta);transition:background-color .45s,color .45s;font:400 1.0625rem/1.55 'Barlow',system-ui,sans-serif;padding-bottom:var(--barra)}
 a{color:inherit}
 [hidden]{display:none!important}
 h1,h2{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;text-wrap:balance;letter-spacing:-.005em}
-h1{font-size:clamp(3.2rem,15.5vw,7rem);line-height:.88}
+h1{font-size:clamp(3.2rem,15.5vw,7rem);line-height:.86;letter-spacing:-.015em}
 h2{font-size:clamp(2.3rem,9.8vw,3.6rem);line-height:.98}
 p{text-wrap:pretty;max-width:36ch}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
@@ -40,23 +40,25 @@ p{text-wrap:pretty;max-width:36ch}
 .paso h1+p,.paso h2+p{margin-top:12px;color:var(--tinta2);font-size:1.15rem}
 .despiece{display:block;width:auto;height:auto;max-width:100%;max-height:46svh;margin-bottom:24px}
 .con3d .despiece{display:none}
-.fija{max-width:720px;margin:0 auto}
+.fija{max-width:720px;margin:0 auto;background:radial-gradient(circle at 50% 52%,var(--ambar) 0 min(40vw,19svh),transparent calc(min(40vw,19svh) + 1px))}
 .fija img{display:block;width:auto;height:auto;max-width:calc(100% - 40px);max-height:42svh;margin:12px auto 0}
 
 /* Con 3D: el mando se queda quieto y el texto cambia al bajar. El texto nunca lo tapa. */
 .con3d .fija{display:none}
 .con3d .historia{height:calc(100svh + 8 * 70svh);padding-top:0}
-.con3d .escena{display:grid;position:sticky;top:0;height:100svh;overflow:hidden;
+.con3d .escena{display:grid;grid-template-columns:minmax(0,1fr);position:sticky;top:0;height:100svh;overflow:hidden;
   grid-template-rows:minmax(0,1fr) auto;padding:var(--cabecera) 0 var(--barra)}
 .con3d .escena{isolation:isolate}
 /* cuadrícula de alfombrilla de taller y foco de luz detrás del mando */
 .con3d .escena::before,.con3d .escena::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;pointer-events:none}
 .con3d .escena::before{background:linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/32px 32px}
-.con3d .escena::after{background:radial-gradient(70% 38% at 50% 34%,#5d8193 0%,#5d819300 100%)}
-.con3d.banco .escena::before,.con3d.banco .escena::after{opacity:1}
-.con3d:not(.banco) .escena::after{opacity:1;background:radial-gradient(70% 40% at 50% 34%,#ffd766 0%,#ffd76600 100%)}
+.con3d .escena::after{background:radial-gradient(70% 38% at 50% 34%,#5b6469 0%,#5b646900 100%)}
+/* disco ámbar detrás de la llave negra, como el intermitente: solo en la portada y al cerrar */
+.disco{--r:min(43vw,25svh);position:absolute;z-index:-1;left:50%;top:calc(var(--cabecera) + 27svh);width:calc(var(--r)*2);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 34%,#ffc643,var(--ambar) 62%,#e39500);translate:-50% -50%;transition:scale .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.banco .disco{scale:.55;opacity:0}
+.con3d .escena::before,.con3d.banco .escena::after{opacity:1}
 .con3d canvas{width:100%;height:100%;min-height:0;display:block;touch-action:pan-y}
-.con3d .textos{display:grid;padding:4px 20px 18px}
+.con3d .textos{display:grid;grid-template-columns:minmax(0,1fr);padding:4px 20px 18px}
 .con3d .paso{grid-area:1/1;align-self:end;padding:0;margin:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .con3d .paso.activo{opacity:1;visibility:visible}
 .con3d .paso h1+p,.con3d .paso h2+p{font-size:1.06rem;margin-top:8px}
@@ -73,6 +75,13 @@ p{text-wrap:pretty;max-width:36ch}
 @keyframes parpadeo{0%,50%{opacity:1}25%,75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.destello.on{animation:none}}
 
+/* Portada: título gigante; en el ordenador la llave se monta encima */
+.con3d .paso h1{font-size:min(25vw,13.5svh);line-height:.84;white-space:nowrap}
+/* las letras son blancas sobre el taller y oscuras donde pisan el disco (la posición la calcula pagina.js) */
+.con3d .paso h1{width:max-content;padding:.14em 0 .2em;margin-top:-.14em;margin-bottom:-.2em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:radial-gradient(circle at var(--dx,-999px) var(--dy,0px),var(--grafito) var(--dr,0px),var(--tinta) calc(var(--dr,0px) + 1px))}
+.con3d canvas{position:relative;z-index:1}
+
 /* ---------- Secciones después del mando ---------- */
 .saltar{position:fixed;left:12px;top:-60px;z-index:40;background:var(--grafito);color:#fff;padding:12px 18px;border-radius:8px}
 .saltar:focus{top:12px}
@@ -81,9 +90,9 @@ main>section{position:relative;padding:clamp(72px,11vw,136px) 0}
 main>section h2,.donde h2{font-size:clamp(2.6rem,11vw,5.4rem);line-height:.92;max-width:13ch}
 main>section p{font-size:1.125rem}
 main>section h2+p{margin-top:18px}
-.mensaje,.trabajos{--tinta:var(--grafito);--tinta2:#434d55;--accion:var(--grafito);--sobre-accion:#fff;background:#eef0ee;color:var(--grafito)}
-.garaje{--tinta:#f2f5f6;--tinta2:#b4c4cc;--accion:var(--ambar);--sobre-accion:var(--grafito);background:#15232b;color:#f2f5f6;overflow:hidden}
-.casa,.donde{--tinta:var(--grafito);--tinta2:#35301c;--accion:var(--grafito);--sobre-accion:#fff;background:var(--ambar);color:var(--grafito)}
+.mensaje,.trabajos,.casa{--tinta:var(--grafito);--tinta2:#434d55;--accion:var(--grafito);--sobre-accion:#fff;background:#eef0ee;color:var(--grafito)}
+.garaje{--tinta:#f2f5f6;--tinta2:var(--acero);--accion:var(--ambar);--sobre-accion:var(--grafito);background:var(--taller);color:#f2f5f6;overflow:hidden}
+.donde{--tinta:var(--grafito);--tinta2:#35301c;--accion:var(--grafito);--sobre-accion:#fff;background:var(--ambar);color:var(--grafito)}
 .btn.grande{width:100%;min-height:58px;font-size:1.125rem}
 
 /* Preparar el mensaje */
@@ -101,14 +110,16 @@ fieldset input:focus-visible+span{outline:3px solid var(--grafito);outline-offse
 .campos input{display:block;width:100%;height:52px;margin-top:8px;padding:0 14px;border:2px solid #7d878d;border-radius:8px;background:#fff;color:var(--grafito);font:400 1.0625rem 'Barlow',sans-serif}
 .campos input::placeholder{color:#6b757b}
 .vista{align-self:end}
-.burbuja{position:relative;max-width:none;margin-bottom:22px;padding:20px 22px;background:#d9f7c8;border-radius:14px 14px 2px 14px;font-size:1.25rem!important;line-height:1.45;overflow-wrap:anywhere}
+.chat{margin-bottom:14px;padding:22px 18px;background:var(--ambar);border-radius:8px}
+.hueco-foto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:min(62%,240px);aspect-ratio:4/3;margin:0 0 6px auto;border-radius:14px 14px 2px 14px;background:var(--grafito);color:#fff;font-weight:600}
+.burbuja{width:fit-content;max-width:88%!important;margin-left:auto;padding:15px 18px;background:#fff;border-radius:14px 14px 2px 14px;font-size:1.1875rem!important;line-height:1.45;overflow-wrap:anywhere}
 .ayuda{margin-top:14px;color:var(--tinta2)}
 
 #t-mensaje{max-width:none}
 
 /* Fotos: tira que se arrastra en el móvil, mosaico en el ordenador */
 .trabajos{padding-top:0!important}
-.fotos{list-style:none;display:flex;gap:10px;margin:32px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}
+.fotos{list-style:none;display:flex;gap:10px;margin:32px calc(var(--lado)*-1) 0;padding:0 var(--lado);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}
 .fotos::-webkit-scrollbar{display:none}
 .fotos li{position:relative;flex:0 0 74%;scroll-snap-align:start}
 .fotos img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;border-radius:8px}
@@ -118,7 +129,7 @@ fieldset input:focus-visible+span{outline:3px solid var(--grafito);outline-offse
 .garaje .dos{display:grid;gap:44px}
 .garaje p{color:var(--tinta2)}
 .cochera{scroll-margin:calc(var(--cabecera) + 12px) 0 calc(var(--barra) + 12px);position:relative;padding:30px 22px 0;border-radius:8px 8px 0 0;border-bottom:7px solid #0a1115;
-  background:radial-gradient(60% 50% at 50% 0,#56707d,transparent),linear-gradient(#374b56,#22313a)}
+  background:radial-gradient(60% 50% at 50% 0,#6a747a,transparent),linear-gradient(#4a5258,#2c3236)}
 .luz{position:absolute;left:50%;top:10px;width:16px;height:10px;margin-left:-8px;border-radius:6px 6px 2px 2px;background:#6b551b}
 .hueco{position:relative;overflow:hidden;aspect-ratio:16/10;border:solid #090f12;border-width:5px 5px 0;
   background:linear-gradient(transparent 80%,#46525a 80%,#1a2328),radial-gradient(46% 60% at 50% 0,#dbe6e8,#6d808a 45%,#202c33)}
@@ -130,37 +141,36 @@ fieldset input:focus-visible+span{outline:3px solid var(--grafito);outline-offse
   background:linear-gradient(100deg,#0003,transparent 30%,#fff3 55%,transparent 75%,#0003),
   repeating-linear-gradient(#f7faf9 0 .6%,#d3dad9 1.2%,#c3cbca 8%,#adb7b6 14.6%,#dfe5e4 15.2%,#59656a 15.8%,#2f3a3f 16.66%)}
 .puerta i{position:absolute;left:50%;bottom:6%;width:64px;height:9px;margin-left:-32px;border-radius:5px;background:linear-gradient(#8f9a9e,#2c363b);box-shadow:0 3px 4px #0005}
-.mandito{position:absolute;right:-6px;bottom:-34px;width:clamp(92px,21%,142px);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform:rotate(9deg);filter:drop-shadow(0 14px 14px #000a);transition:transform .15s ease-out}
-.mandito svg{display:block;width:100%}
-.mandito:active{transform:rotate(9deg) scale(.95)}
-.piloto{fill:#4a1512}
-.tecla{transition:transform .12s}
-.mandito:active .tecla{transform:translateY(3px)}
+.mandito{position:absolute;right:-10px;bottom:-46px;width:clamp(128px,27%,250px);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 18px 18px #000b);transition:transform .15s ease-out}
+.mandito img{display:block;width:100%;height:auto}
+.mandito:active{transform:translateY(3px) scale(.97)}
 .abierta .puerta{transform:translateY(-93%)}
 .abierta .luz{animation:rotativo .5s steps(1,end) 4}
-.abierta .piloto{fill:#ff5a45}
 .abierta .faros path{fill:#fff6d2;filter:drop-shadow(0 0 16px #ffd766);transition-delay:1.3s}
 @keyframes rotativo{0%{background:#ffc02e;box-shadow:0 0 26px 9px #f2a90099}50%{background:#5b4a1c;box-shadow:none}}
 
-/* Llaves colgadas de una barra */
-.llavero{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 8px;margin-top:52px}
-.llavero li{position:relative;padding-top:8px;text-align:center;font-weight:600;line-height:1.25}
-.llavero li::before{content:"";position:absolute;left:-4px;right:-4px;top:0;height:10px;background:var(--grafito)}
-.llavero svg{position:relative;display:block;height:clamp(150px,20vw,236px);margin:0 auto 14px;fill:var(--grafito);transform-origin:50% 14%}
-.llavero li::after{content:"";position:absolute;left:50%;top:0;width:6px;height:34px;margin-left:-3px;border-radius:0 0 4px 4px;background:var(--grafito)}
-.llavero.suena svg{animation:colgar 1.9s ease-out both;animation-delay:calc(var(--n)*70ms)}
+/* Llaves colgadas de una barra: imágenes hechas con herramientas/piezas-fijas.sh; el agujero está siempre al 14 % */
+.casa{overflow:hidden}
+.llavero{--w:min(30vw,200px);position:relative;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 4px;margin:48px calc(var(--lado)*-1) 0;padding:0 12px}
+.llavero li{position:relative;padding-top:6px;text-align:center;font-weight:600;line-height:1.25}
+.llavero li::before{content:"";position:absolute;left:-14px;right:-14px;top:0;height:14px;background:linear-gradient(#f7f8f8,#8d969b 35%,#4d575d 70%,#2c353a);box-shadow:0 9px 12px #0003}
+.llavero img{position:relative;display:block;width:var(--w);height:auto;margin:-3px auto 6px;transform-origin:50% 14%;filter:drop-shadow(10px 14px 9px #0005)}
+/* gancho: sale de la barra y pasa por delante del agujero */
+.llavero li::after{content:"";position:absolute;left:calc(50% - 4px);top:5px;width:8px;height:calc(var(--w)*.325);border-radius:0 0 5px 5px;background:linear-gradient(90deg,#5c666c,#f2f4f5 40%,#4a5459)}
+.llavero.suena img{animation:colgar 1.9s ease-out both;animation-delay:calc(var(--n)*70ms)}
 @keyframes colgar{0%{transform:rotate(0)}14%{transform:rotate(11deg)}34%{transform:rotate(-8deg)}54%{transform:rotate(5deg)}74%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
 
-.casa{padding-bottom:clamp(56px,8vw,96px)!important}
-.donde{padding-top:clamp(40px,6vw,72px)!important}
-.donde .dos{display:grid;gap:24px}
+.donde{padding:clamp(56px,8vw,110px) 0!important}
+.donde h2{max-width:none!important;font-size:clamp(3.4rem,15.6vw,15rem)!important;line-height:.82!important;letter-spacing:-.02em;text-wrap:initial}
+.donde h2 small{display:block;font-size:.42em;line-height:1;letter-spacing:0;margin-top:.22em}
+.donde h2+div{margin-top:28px}
 .pie{background:var(--grafito);color:#c3cbd0;padding:36px 0}
 .pie p{max-width:70ch}.pie p+p{margin-top:8px}.pie b{color:#fff}
 
 /* Notas para el dueño: solo se ven abriendo la web con ?notas */
 .falta{display:none}
 .notas .falta{display:block;max-width:46ch;margin-top:20px;padding:12px 16px;background:#fff27a;color:#141a20;border:2px dashed #141a20;border-radius:4px;font-weight:600}
-@media (prefers-reduced-motion:reduce){.puerta,.faros path,.btn,.mandito,.tecla{transition:none}.abierta .luz,.llavero.suena svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.puerta,.faros path,.btn,.mandito{transition:none}.abierta .luz,.llavero.suena img{animation:none}}
 
 /* Escritorio (va al final para que mande sobre lo anterior) */
 @media (min-width:900px){
@@ -171,19 +181,30 @@ fieldset input:focus-visible+span{outline:3px solid var(--grafito);outline-offse
   .con3d .textos{grid-column:1;grid-row:1;align-content:center;padding:0 0 0 var(--lado)}
   .con3d .paso{align-self:center}
   .contacto .btn{display:inline-flex;min-height:44px}
-  .con3d .paso h1{font-size:clamp(6rem,10.5vw,10.5rem)}
+  .con3d .paso h1{/* el título acaba justo donde empieza la llave, sea cual sea la pantalla */
+    font-size:min((73vw - var(--lado) - 17svh)/3.24,34svh);line-height:.8;margin-left:-.03em;pointer-events:none}
   .con3d .paso h2{font-size:clamp(3.4rem,5.4vw,5.4rem)}
-  .con3d .paso h1+p,.con3d .paso h2+p{font-size:1.3rem;margin-top:18px}
+  .con3d .paso h2+p{font-size:1.3rem;margin-top:18px}
+  .con3d .paso h1+p{font-size:1.3rem;margin-top:34px}
   .con3d .botones{margin-top:26px}
-  .con3d.banco .escena::after{background:radial-gradient(45% 58% at 71% 48%,#5d8193 0%,#5d819300 100%)}
-  .con3d:not(.banco) .escena::after{background:radial-gradient(45% 60% at 71% 46%,#ffd766 0%,#ffd76600 100%)}
+  .con3d.banco .escena::after{background:radial-gradient(45% 58% at 72% 50%,#5b6469 0%,#5b646900 100%)}
+  .disco{--r:min(25vw,40svh);left:72%;top:calc(50% + var(--cabecera)/2)}
   .mensaje .dos{grid-template-columns:1.25fr 1fr;gap:80px}
-  .garaje .dos{grid-template-columns:1fr 1.25fr;gap:72px;align-items:center}
-  .donde .dos{grid-template-columns:1.25fr 1fr;gap:72px;align-items:end}
+  .garaje{padding:0!important}
+  .garaje .dos{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:56px;align-items:stretch;padding-right:0}
+  .garaje .dos>div:first-child{align-self:center;padding:72px 0}
+  .cochera{display:flex;flex-direction:column;min-height:min(86svh,820px);padding:44px 0 0 34px;border-radius:0}
+  .hueco{flex:1;aspect-ratio:auto;border-right:0}
+  .coche{width:76%;left:2%}
+  .mandito{right:34px;bottom:26px}
+  .donde .ancho>div{display:grid;grid-template-columns:1fr auto;gap:20px 48px;align-items:center}
+  .donde .ancho>div .botones{margin:0}
   .trabajos h2{max-width:none}
-  .fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0;padding:0;overflow:visible}
+  .fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:40px 0 0;padding:0;overflow:visible}
+  .llavero::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:linear-gradient(#f7f8f8,#8d969b 35%,#4d575d 70%,#2c353a);box-shadow:0 9px 12px #0003}
+  .llavero li::before{display:none}
   .fotos li:first-child{grid-area:span 2/span 2}
-  .llavero{grid-template-columns:repeat(6,1fr);font-size:1.125rem}
+  .llavero{--w:min(15vw,200px);grid-template-columns:repeat(6,1fr);font-size:1.125rem;padding:0 calc(var(--lado) - 12px)}
   .barra{display:none}
 }
 /* Móvil tumbado: texto a la izquierda y mando a la derecha */
@@ -196,7 +217,9 @@ fieldset input:focus-visible+span{outline:3px solid var(--grafito);outline-offse
   .con3d canvas{grid-column:2;grid-row:1}
   .con3d .textos{grid-column:1;grid-row:1;align-content:center;padding:0 0 0 var(--lado)}
   .con3d .paso{align-self:center}
-  .con3d .paso h1{font-size:4rem}
+  .con3d .paso h1{font-size:min(11.5vw,28svh);line-height:.86}
+  .disco{--r:min(20vw,38svh);left:75%;top:calc(50% + var(--cabecera)/2)}
+  .con3d.banco .escena::after{background:radial-gradient(45% 60% at 75% 52%,#5b6469 0%,#5b646900 100%)}
   .con3d .paso h2{font-size:2.3rem}
   .con3d .paso h1+p,.con3d .paso h2+p{font-size:1.06rem;margin-top:8px}
   .con3d .botones{margin-top:14px}

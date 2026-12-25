@@ -10,7 +10,7 @@
 <meta property="og:description" content="Copia de mandos y llaves de coche en Móstoles. Calle Huesca 19.">
 <meta property="og:image" content="https://juliocgc97.github.io/guillaves-prueba/img/compartir.jpg">
 <meta property="og:locale" content="es_ES">
-<meta name="theme-color" content="#f2a900">
+<meta name="theme-color" content="#1b1f22">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f2a33'/><circle cx='12' cy='16' r='6' fill='none' stroke='%23f5a300' stroke-width='3'/><path d='M18 16h10m-4 0v5' stroke='%23f5a300' stroke-width='3' fill='none'/></svg>">
 <link rel="preload" href="fuentes/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
@@ -28,6 +28,7 @@
 <main>
 <div class="historia" id="historia">
   <div class="escena">
+    <div class="disco" aria-hidden="true"></div>
     <canvas id="mando" role="img" aria-label="Mando de coche en 3D que se duplica y se desmonta por piezas"></canvas>
     <div class="textos" id="textos"></div>
   </div>
@@ -36,7 +37,7 @@
 
   <div class="pasos" id="pasos">
     <section class="paso">
-      <h1>De una llave, dos</h1>
+      <h1>De una <br>llave, dos</h1>
       <p>Copiamos la llave y el mando de tu coche en Móstoles. Trae la tuya a la calle Huesca 19.</p>
       <div class="botones">
         <a class="btn ambar" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20una%20copia%20de%20mi%20mando%20de%20coche.%0AMarca%2C%20modelo%20y%20a%C3%B1o%3A%20%0A%28Adjunto%20foto%20de%20la%20llave%29" data-wa="una copia de mi mando de coche">Enviar foto por WhatsApp</a>
@@ -51,7 +52,7 @@
       </div>
     </section>
     <section class="paso">
-      <img class="despiece" src="img/mando-despiece.webp" width="748" height="871" loading="lazy" alt="Mando de coche desmontado: carcasa, placa, pila, chip y llave">
+      <img class="despiece" src="img/mando-despiece.webp" width="747" height="866" loading="lazy" alt="Mando de coche desmontado: carcasa, placa, pila, chip y llave">
       <h2>Mira lo que lleva dentro</h2>
       <p>Carcasa, placa, pila y llave. Si falla una parte, muchas veces no hace falta un mando nuevo entero.</p>
     </section>
@@ -115,7 +116,10 @@
       </form>
     </div>
     <div class="vista">
-      <p class="burbuja" id="burbuja" aria-live="polite">Hola, vengo de la web. Quiero una copia de mi mando de coche. Adjunto foto de la llave.</p>
+      <div class="chat">
+        <div class="hueco-foto" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.5a1.5 1.5 0 0 1 1.5-1.5H8l1.5-2.5h5L16 7h3.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>Tu foto</div>
+        <p class="burbuja" id="burbuja" aria-live="polite">Hola, vengo de la web. Quiero una copia de mi mando de coche. Adjunto foto de la llave.</p>
+      </div>
       <a class="btn ambar grande" id="enviar" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20una%20copia%20de%20mi%20mando%20de%20coche.">Abrir en WhatsApp</a>
       <p class="ayuda">Se abre WhatsApp con el texto escrito. Añade la foto y envíalo.</p>
       <p class="falta">Falta: ¿el 640 20 70 71 tiene WhatsApp? ¿Quién contesta?</p>
@@ -180,19 +184,7 @@
         <div class="puerta"><i></i></div>
       </div>
       <button class="mandito" type="button" data-puerta hidden tabindex="-1" aria-hidden="true">
-        <svg viewBox="0 0 120 200">
-          <defs>
-            <linearGradient id="caja" x2="1" y2=".25"><stop stop-color="#5b656c"/><stop offset=".12" stop-color="#2a3137"/><stop offset=".8" stop-color="#171c20"/><stop offset="1" stop-color="#060809"/></linearGradient>
-            <radialGradient id="boton" cy=".3"><stop stop-color="#ffd36a"/><stop offset=".6" stop-color="#f2a900"/><stop offset="1" stop-color="#b57a00"/></radialGradient>
-            <radialGradient id="boton2" cy=".3"><stop stop-color="#99a5ab"/><stop offset="1" stop-color="#525d63"/></radialGradient>
-          </defs>
-          <path d="M46 22V12a14 11 0 0 1 28 0v10" fill="none" stroke="#c9d0d3" stroke-width="6"/>
-          <rect x="8" y="18" width="104" height="174" rx="30" fill="url(#caja)"/>
-          <rect x="13" y="22" width="94" height="164" rx="26" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
-          <circle class="piloto" cx="60" cy="44" r="5"/>
-          <circle cx="60" cy="88" r="30" fill="#07090a"/><circle class="tecla" cx="60" cy="86" r="26" fill="url(#boton)"/>
-          <circle cx="60" cy="150" r="22" fill="#07090a"/><circle cx="60" cy="148.5" r="18" fill="url(#boton2)"/>
-        </svg>
+        <img src="img/mando-garaje.webp" width="620" height="860" loading="lazy" decoding="async" alt="">
       </button>
     </div>
   </div>
@@ -202,20 +194,20 @@
   <div class="ancho">
     <h2 id="t-casa">Y las llaves de todo lo demás</h2>
     <ul class="llavero">
-      <li><svg viewBox="0 0 66 152" aria-hidden="true"><path fill-rule="evenodd" d="M33 8a34 34 0 0 1 9 66H24A34 34 0 0 1 33 8Zm0 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/><path d="M27 74h12v66l-6 9-6-9v-6l-5-4 5-5v-5l-7-5 7-6v-6l-5-5 5-4z"/></svg><span>Casa y portal</span></li>
-      <li><svg viewBox="0 0 66 152" aria-hidden="true"><path fill-rule="evenodd" d="M10 8h46a6 6 0 0 1 6 6v46L48 74H18L4 60V14a6 6 0 0 1 6-6Zm23 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/><path fill-rule="evenodd" d="M24 74h18v68l-9 8-9-8Zm6 10a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm0 14a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm-2 14a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm4 14a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg><span>Blindadas, con tarjeta</span></li>
-      <li><svg viewBox="0 0 66 152" aria-hidden="true"><path fill-rule="evenodd" d="M33 8c9 0 13 8 15 16 3 10 13 20 13 37a28 28 0 0 1-56 0c0-17 10-27 13-37 2-8 6-16 15-16Zm0 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 31a16 16 0 1 0 0 32 16 16 0 0 0 0-32Zm0 6a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z"/></svg><span>Magnéticas y de proximidad</span></li>
-      <li><svg viewBox="0 0 66 152" aria-hidden="true"><path fill-rule="evenodd" d="M33 8c17 0 26 9 26 21S50 52 42 54v10H24V54C16 52 7 41 7 29S16 8 33 8Zm0 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/><path d="M27 64h12v40l-6 8-6-8v-5l-5-4 5-5v-6l-6-5 6-5z"/></svg><span>Candados</span></li>
-      <li><svg viewBox="0 0 66 152" aria-hidden="true"><path fill-rule="evenodd" d="M33 8a22 22 0 0 1 6 43v7H27v-7a22 22 0 0 1 6-43Zm0 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/><path d="M29 58h9v34l-4 6-5-6v-5l-4-4 4-4v-6l-5-4 5-4z"/></svg><span>Buzones y taquillas</span></li>
-      <li><svg viewBox="0 0 66 152" aria-hidden="true"><path fill-rule="evenodd" d="M33 8a27 27 0 1 1 0 54 27 27 0 0 1 0-54Zm0 7a11 11 0 0 0-11 11h22a11 11 0 0 0-11-11Z"/><path d="M28 60h10v72H28z"/><path d="M38 104h15v22H38v-6h7v-10h-7z"/></svg><span>Ascensores</span></li>
+      <li><img src="img/llave-casa.webp" width="440" height="1013" loading="lazy" decoding="async" alt=""><span>Casa y portal</span></li>
+      <li><img src="img/llave-blindada.webp" width="440" height="1013" loading="lazy" decoding="async" alt=""><span>Blindadas, con tarjeta</span></li>
+      <li><img src="img/llave-proximidad.webp" width="440" height="1013" loading="lazy" decoding="async" alt=""><span>Magnéticas y de proximidad</span></li>
+      <li><img src="img/llave-candado.webp" width="440" height="1013" loading="lazy" decoding="async" alt=""><span>Candados</span></li>
+      <li><img src="img/llave-buzon.webp" width="440" height="1013" loading="lazy" decoding="async" alt=""><span>Buzones y taquillas</span></li>
+      <li><img src="img/llave-ascensor.webp" width="440" height="1013" loading="lazy" decoding="async" alt=""><span>Ascensores</span></li>
     </ul>
     <div class="botones"><a class="btn ambar" href="https://wa.me/34640207071?text=Hola%2C%20vengo%20de%20la%20web.%20Quiero%20copiar%20una%20llave.%20Adjunto%20foto.">Preguntar por mi llave</a></div>
   </div>
 </section>
 
 <section class="donde" id="donde" aria-labelledby="t-donde">
-  <div class="ancho dos">
-    <h2 id="t-donde">Calle Huesca&nbsp;19, Móstoles</h2>
+  <div class="ancho">
+    <h2 id="t-donde">Calle Huesca&nbsp;19 <small>Móstoles</small></h2>
     <div>
       <p>Trae la llave o el mando que quieras copiar. Si dudas, llama o escribe antes y no haces el viaje en balde.</p>
       <div class="botones">

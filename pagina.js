@@ -95,14 +95,24 @@
     if (n !== activo) {
       pasos[activo]?.classList.remove('activo');
       pasos[(activo = n)].classList.add('activo');
-      // Portada y final: ámbar. Por dentro (pasos 2 a 7): banco de taller oscuro.
+      // Portada y final: disco ámbar. Por dentro (pasos 2 a 7): luz de taller.
       const banco = n >= 2 && n <= pasos.length - 2;
       raiz.classList.toggle('banco', banco);
-      document.querySelector('meta[name="theme-color"]').content = banco ? '#15232b' : '#f2a900';
     }
   }
   addEventListener('scroll', alDesplazar, { passive: true });
+  // dónde cae el disco ámbar respecto al título, para oscurecer solo esas letras
+  const titulo = document.querySelector('.paso h1'), disco = document.querySelector('.disco');
+  function medirDisco() {
+    const t = titulo.getBoundingClientRect(), d = disco.parentElement.getBoundingClientRect(), r = disco.offsetWidth / 2;
+    titulo.style.setProperty('--dx', `${d.left + disco.offsetLeft - t.left}px`); // el disco se centra con translate: offsetLeft es su centro
+    titulo.style.setProperty('--dy', `${d.top + disco.offsetTop - t.top}px`);
+    titulo.style.setProperty('--dr', `${r}px`);
+  }
   addEventListener('resize', alDesplazar);
+  addEventListener('resize', medirDisco);
+  document.fonts.ready.then(medirDisco);
+  medirDisco();
   alDesplazar();
   window.mandoApi = mando;
 })();
