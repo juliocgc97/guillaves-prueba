@@ -1,28 +1,33 @@
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fuentes/barlow-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fuentes/barlow-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fuentes/barlow-condensed-latin-700-normal.woff2) format('woff2')}
-:root{--ambar:#f2a900;--grafito:#141a20;--blanco:#fff;--barra:74px;--cabecera:56px;
+:root{--ambar:#f2a900;--grafito:#141a20;--blanco:#fff;--lado:max(20px,(100vw - 1200px)/2,env(safe-area-inset-left));--barra:74px;--cabecera:56px;
   --fondo:var(--ambar);--tinta:var(--grafito);--tinta2:#35301c;--accion:var(--grafito);--sobre-accion:#fff}
 :root.banco{--fondo:#15232b;--tinta:#f2f5f6;--tinta2:#b4c4cc;--accion:var(--ambar);--sobre-accion:var(--grafito)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:var(--cabecera)}
 body{background:var(--fondo);color:var(--tinta);transition:background-color .45s,color .45s;font:400 1.0625rem/1.55 'Barlow',system-ui,sans-serif;padding-bottom:var(--barra)}
 a{color:inherit}
+[hidden]{display:none!important}
 h1,h2{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;text-wrap:balance;letter-spacing:-.005em}
 h1{font-size:clamp(3.2rem,15.5vw,7rem);line-height:.88}
-h2{font-size:clamp(2rem,8vw,3.4rem);line-height:.98}
+h2{font-size:clamp(2.3rem,9.8vw,3.6rem);line-height:.98}
 p{text-wrap:pretty;max-width:36ch}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 
 .cabecera{position:fixed;inset:0 0 auto;z-index:20;height:var(--cabecera);display:flex;align-items:center;justify-content:space-between;
-  padding:0 max(20px,env(safe-area-inset-left));background:var(--fondo);transition:background-color .45s}
+  padding:0 var(--lado);background:var(--fondo);transition:background-color .45s}
 .marca{font:700 1.5rem/1 'Barlow Condensed',sans-serif;text-decoration:none;letter-spacing:.02em}
 .cabecera .tel{text-decoration:none;font-weight:600;padding:10px 0}
+.contacto{display:flex;align-items:center;gap:24px}
+.contacto .btn{display:none}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--tinta);
   border-radius:8px;font:600 1rem/1 'Barlow',sans-serif;text-decoration:none;background:none;color:var(--tinta);cursor:pointer;touch-action:manipulation}
 .btn.ambar{background:var(--accion);border-color:var(--accion);color:var(--sobre-accion)}
-.btn:hover{filter:brightness(1.06)}
+.btn{transition:transform .1s ease-out,background-color .45s,border-color .45s,color .45s}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.12)}.btn:not(.ambar):hover{background:color-mix(in srgb,currentColor 12%,transparent)}}
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
 /* Sin 3D (sin JavaScript, sin WebGL o con movimiento reducido): textos uno tras otro */
@@ -33,12 +38,14 @@ p{text-wrap:pretty;max-width:36ch}
 .con3d span.solo3d{display:inline}
 .paso{padding:40px 20px;max-width:720px;margin:0 auto}
 .paso h1+p,.paso h2+p{margin-top:12px;color:var(--tinta2);font-size:1.15rem}
+.despiece{display:block;width:auto;height:auto;max-width:100%;max-height:46svh;margin-bottom:24px}
+.con3d .despiece{display:none}
 .fija{max-width:720px;margin:0 auto}
 .fija img{display:block;width:auto;height:auto;max-width:calc(100% - 40px);max-height:42svh;margin:12px auto 0}
 
 /* Con 3D: el mando se queda quieto y el texto cambia al bajar. El texto nunca lo tapa. */
 .con3d .fija{display:none}
-.con3d .historia{height:calc(100svh + 8 * 85svh);padding-top:0}
+.con3d .historia{height:calc(100svh + 8 * 70svh);padding-top:0}
 .con3d .escena{display:grid;position:sticky;top:0;height:100svh;overflow:hidden;
   grid-template-rows:minmax(0,1fr) auto;padding:var(--cabecera) 0 var(--barra)}
 .con3d .escena{isolation:isolate}
@@ -54,8 +61,6 @@ p{text-wrap:pretty;max-width:36ch}
 .con3d .paso.activo{opacity:1;visibility:visible}
 .con3d .paso h1+p,.con3d .paso h2+p{font-size:1.06rem;margin-top:8px}
 .con3d .botones{margin-top:14px}
-.progreso{position:absolute;right:8px;top:calc(var(--cabecera) + 16px);width:4px;height:30%;background:#8886;border-radius:4px}
-.progreso i{display:block;width:100%;height:100%;background:var(--tinta);border-radius:4px;transform-origin:top;transform:scaleY(0)}
 
 .barra{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1.6fr 1fr;gap:10px;
   padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--grafito);color:#fff}
@@ -63,10 +68,99 @@ p{text-wrap:pretty;max-width:36ch}
 .barra .btn.ambar{background:var(--ambar);border-color:var(--ambar);color:var(--grafito)}
 
 /* El parpadeo ámbar, como un coche al cerrarse */
-.destello{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #fff6d8;background:#fff6d855}
+.destello{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #fff6d8;background:#ffe9a838}
 .destello.on{animation:parpadeo .72s steps(1,end)}
 @keyframes parpadeo{0%,50%{opacity:1}25%,75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.destello.on{animation:none}}
+
+/* ---------- Secciones después del mando ---------- */
+.saltar{position:fixed;left:12px;top:-60px;z-index:40;background:var(--grafito);color:#fff;padding:12px 18px;border-radius:8px}
+.saltar:focus{top:12px}
+main>section{position:relative;padding:clamp(72px,11vw,136px) 0}
+.ancho{padding:0 var(--lado)}
+main>section h2,.donde h2{font-size:clamp(2.6rem,11vw,5.4rem);line-height:.92;max-width:13ch}
+main>section p{font-size:1.125rem}
+main>section h2+p{margin-top:18px}
+.mensaje,.trabajos{--tinta:var(--grafito);--tinta2:#434d55;--accion:var(--grafito);--sobre-accion:#fff;background:#eef0ee;color:var(--grafito)}
+.garaje{--tinta:#f2f5f6;--tinta2:#b4c4cc;--accion:var(--ambar);--sobre-accion:var(--grafito);background:#15232b;color:#f2f5f6;overflow:hidden}
+.casa,.donde{--tinta:var(--grafito);--tinta2:#35301c;--accion:var(--grafito);--sobre-accion:#fff;background:var(--ambar);color:var(--grafito)}
+.btn.grande{width:100%;min-height:58px;font-size:1.125rem}
+
+/* Preparar el mensaje */
+.mensaje .dos{display:grid;gap:36px}
+fieldset{border:0;margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
+legend{font-weight:600;margin-bottom:12px}
+fieldset label{position:relative;display:block}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:2px solid #7d878d;border-radius:8px;font-weight:600;transition:background-color .15s,color .15s}
+fieldset input:checked+span{background:var(--ambar);border-color:var(--grafito)}
+fieldset input:focus-visible+span{outline:3px solid var(--grafito);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){fieldset label:hover span{border-color:var(--grafito)}}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:26px}
+.campos label{font-weight:600}
+.campos input{display:block;width:100%;height:52px;margin-top:8px;padding:0 14px;border:2px solid #7d878d;border-radius:8px;background:#fff;color:var(--grafito);font:400 1.0625rem 'Barlow',sans-serif}
+.campos input::placeholder{color:#6b757b}
+.vista{align-self:end}
+.burbuja{position:relative;max-width:none;margin-bottom:22px;padding:20px 22px;background:#d9f7c8;border-radius:14px 14px 2px 14px;font-size:1.25rem!important;line-height:1.45;overflow-wrap:anywhere}
+.ayuda{margin-top:14px;color:var(--tinta2)}
+
+#t-mensaje{max-width:none}
+
+/* Fotos: tira que se arrastra en el móvil, mosaico en el ordenador */
+.trabajos{padding-top:0!important}
+.fotos{list-style:none;display:flex;gap:10px;margin:32px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}
+.fotos::-webkit-scrollbar{display:none}
+.fotos li{position:relative;flex:0 0 74%;scroll-snap-align:start}
+.fotos img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;border-radius:8px}
+.fotos span{position:absolute;left:10px;bottom:10px;padding:5px 11px 6px;background:var(--grafito);color:#fff;border-radius:5px;font:700 1.25rem/1 'Barlow Condensed',sans-serif}
+
+/* Garaje: la puerta sube de verdad */
+.garaje .dos{display:grid;gap:44px}
+.garaje p{color:var(--tinta2)}
+.cochera{scroll-margin:calc(var(--cabecera) + 12px) 0 calc(var(--barra) + 12px);position:relative;padding:30px 22px 0;border-radius:8px 8px 0 0;border-bottom:7px solid #0a1115;
+  background:radial-gradient(60% 50% at 50% 0,#56707d,transparent),linear-gradient(#374b56,#22313a)}
+.luz{position:absolute;left:50%;top:10px;width:16px;height:10px;margin-left:-8px;border-radius:6px 6px 2px 2px;background:#6b551b}
+.hueco{position:relative;overflow:hidden;aspect-ratio:16/10;border:solid #090f12;border-width:5px 5px 0;
+  background:linear-gradient(transparent 80%,#46525a 80%,#1a2328),radial-gradient(46% 60% at 50% 0,#dbe6e8,#6d808a 45%,#202c33)}
+.hueco::after{content:"";position:absolute;inset:0;box-shadow:inset 0 16px 26px -8px #000c,inset 12px 0 20px -10px #0009,inset -12px 0 20px -10px #0009;pointer-events:none}
+.coche{position:absolute;left:11%;bottom:0;width:78%}
+.faros path{fill:#aeb9bd;transition:fill .2s}
+/* cada panel: canto con luz, cara y junta en sombra */
+.puerta{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.45,.05,.3,1);
+  background:linear-gradient(100deg,#0003,transparent 30%,#fff3 55%,transparent 75%,#0003),
+  repeating-linear-gradient(#f7faf9 0 .6%,#d3dad9 1.2%,#c3cbca 8%,#adb7b6 14.6%,#dfe5e4 15.2%,#59656a 15.8%,#2f3a3f 16.66%)}
+.puerta i{position:absolute;left:50%;bottom:6%;width:64px;height:9px;margin-left:-32px;border-radius:5px;background:linear-gradient(#8f9a9e,#2c363b);box-shadow:0 3px 4px #0005}
+.mandito{position:absolute;right:-6px;bottom:-34px;width:clamp(92px,21%,142px);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transform:rotate(9deg);filter:drop-shadow(0 14px 14px #000a);transition:transform .15s ease-out}
+.mandito svg{display:block;width:100%}
+.mandito:active{transform:rotate(9deg) scale(.95)}
+.piloto{fill:#4a1512}
+.tecla{transition:transform .12s}
+.mandito:active .tecla{transform:translateY(3px)}
+.abierta .puerta{transform:translateY(-93%)}
+.abierta .luz{animation:rotativo .5s steps(1,end) 4}
+.abierta .piloto{fill:#ff5a45}
+.abierta .faros path{fill:#fff6d2;filter:drop-shadow(0 0 16px #ffd766);transition-delay:1.3s}
+@keyframes rotativo{0%{background:#ffc02e;box-shadow:0 0 26px 9px #f2a90099}50%{background:#5b4a1c;box-shadow:none}}
+
+/* Llaves colgadas de una barra */
+.llavero{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 8px;margin-top:52px}
+.llavero li{position:relative;padding-top:8px;text-align:center;font-weight:600;line-height:1.25}
+.llavero li::before{content:"";position:absolute;left:-4px;right:-4px;top:0;height:10px;background:var(--grafito)}
+.llavero svg{position:relative;display:block;height:clamp(150px,20vw,236px);margin:0 auto 14px;fill:var(--grafito);transform-origin:50% 14%}
+.llavero li::after{content:"";position:absolute;left:50%;top:0;width:6px;height:34px;margin-left:-3px;border-radius:0 0 4px 4px;background:var(--grafito)}
+.llavero.suena svg{animation:colgar 1.9s ease-out both;animation-delay:calc(var(--n)*70ms)}
+@keyframes colgar{0%{transform:rotate(0)}14%{transform:rotate(11deg)}34%{transform:rotate(-8deg)}54%{transform:rotate(5deg)}74%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
+
+.casa{padding-bottom:clamp(56px,8vw,96px)!important}
+.donde{padding-top:clamp(40px,6vw,72px)!important}
+.donde .dos{display:grid;gap:24px}
+.pie{background:var(--grafito);color:#c3cbd0;padding:36px 0}
+.pie p{max-width:70ch}.pie p+p{margin-top:8px}.pie b{color:#fff}
+
+/* Notas para el dueño: solo se ven abriendo la web con ?notas */
+.falta{display:none}
+.notas .falta{display:block;max-width:46ch;margin-top:20px;padding:12px 16px;background:#fff27a;color:#141a20;border:2px dashed #141a20;border-radius:4px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.puerta,.faros path,.btn,.mandito,.tecla{transition:none}.abierta .luz,.llavero.suena svg{animation:none}}
 
 /* Escritorio (va al final para que mande sobre lo anterior) */
 @media (min-width:900px){
@@ -74,7 +168,36 @@ p{text-wrap:pretty;max-width:36ch}
   :root{--barra:0px;--cabecera:72px}
   .con3d .escena{grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:0}
   .con3d canvas{grid-column:2;grid-row:1}
-  .con3d .textos{grid-column:1;grid-row:1;align-content:center;padding:0 0 0 clamp(32px,6vw,96px)}
+  .con3d .textos{grid-column:1;grid-row:1;align-content:center;padding:0 0 0 var(--lado)}
   .con3d .paso{align-self:center}
+  .contacto .btn{display:inline-flex;min-height:44px}
+  .con3d .paso h1{font-size:clamp(6rem,10.5vw,10.5rem)}
+  .con3d .paso h2{font-size:clamp(3.4rem,5.4vw,5.4rem)}
+  .con3d .paso h1+p,.con3d .paso h2+p{font-size:1.3rem;margin-top:18px}
+  .con3d .botones{margin-top:26px}
+  .con3d.banco .escena::after{background:radial-gradient(45% 58% at 71% 48%,#5d8193 0%,#5d819300 100%)}
+  .con3d:not(.banco) .escena::after{background:radial-gradient(45% 60% at 71% 46%,#ffd766 0%,#ffd76600 100%)}
+  .mensaje .dos{grid-template-columns:1.25fr 1fr;gap:80px}
+  .garaje .dos{grid-template-columns:1fr 1.25fr;gap:72px;align-items:center}
+  .donde .dos{grid-template-columns:1.25fr 1fr;gap:72px;align-items:end}
+  .trabajos h2{max-width:none}
+  .fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0;padding:0;overflow:visible}
+  .fotos li:first-child{grid-area:span 2/span 2}
+  .llavero{grid-template-columns:repeat(6,1fr);font-size:1.125rem}
   .barra{display:none}
+}
+/* Móvil tumbado: texto a la izquierda y mando a la derecha */
+@media (max-height:500px) and (orientation:landscape){
+  :root{--barra:0px;--cabecera:52px}
+  body{padding-bottom:0}
+  .barra{display:none}
+  .contacto .btn{display:inline-flex;min-height:40px}
+  .con3d .escena{grid-template-columns:minmax(0,50%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:0}
+  .con3d canvas{grid-column:2;grid-row:1}
+  .con3d .textos{grid-column:1;grid-row:1;align-content:center;padding:0 0 0 var(--lado)}
+  .con3d .paso{align-self:center}
+  .con3d .paso h1{font-size:4rem}
+  .con3d .paso h2{font-size:2.3rem}
+  .con3d .paso h1+p,.con3d .paso h2+p{font-size:1.06rem;margin-top:8px}
+  .con3d .botones{margin-top:14px}
 }
